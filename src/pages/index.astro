@@ -1,9 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
+import profilePhoto from '../assets/Samrat-Kafle.jpeg'; 
 
 const experiences = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
 const foods = await getCollection('foods');
+---
+
 ---
 
 <Layout title="Samrat Kafle | Cook & Hospitality Professional">
@@ -22,9 +25,9 @@ const foods = await getCollection('foods');
         <p class="availability">📍 Vaasa, Finland · Available evenings & weekends</p>
       </div>
       <div class="hero-image">
-        <img src="/profile-photo.jpg" alt="Samrat Kafle" />
-      </div>
-    </div>
+  <img src={profilePhoto.src} alt="Samrat Kafle" />
+</div>
+</div>
   </header>
 
   <section id="about" class="section">
