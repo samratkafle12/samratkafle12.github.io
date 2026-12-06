@@ -9,7 +9,6 @@ const {
   description = "Cook student at Vamia with hands-on kitchen and hospitality experience in Finland."
 } = Astro.props;
 ---
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -23,3 +22,12 @@ const {
     <slot />
   </body>
 </html>
+
+<style is:global>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>

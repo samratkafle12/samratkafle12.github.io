@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 const experiences = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
 const foods = await getCollection('foods');
@@ -43,18 +43,18 @@ const foods = await getCollection('foods');
       <h2>Experience</h2>
       <div class="timeline">
         {experiences.map(async (exp) => {
-          const { Content } = await exp.render();
-          return (
-            <article class="job">
-              <div class="job-header">
-                <h3>{exp.data.title}</h3>
-                <span class="period">{exp.data.startDate} {exp.data.endDate ? `– ${exp.data.endDate}` : ''}</span>
-              </div>
-              <p class="company">{exp.data.company} · {exp.data.location}</p>
-              <Content />
-            </article>
-          );
-        })}
+  const { Content } = await render(exp);
+  return (
+    <article class="job">
+      <div class="job-header">
+        <h3>{exp.data.title}</h3>
+        <span class="period">{exp.data.startDate} {exp.data.endDate ? `– ${exp.data.endDate}` : ''}</span>
+      </div>
+      <p class="company">{exp.data.company} · {exp.data.location}</p>
+      <Content />
+    </article>
+  );
+})}
       </div>
     </div>
   </section>
