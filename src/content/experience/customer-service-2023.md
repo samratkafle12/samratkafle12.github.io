@@ -1,0 +1,11 @@
+---
+title: "Customer Service & Marketing Manager"
+company: "Sandyas Felt Craft"
+location: "Kathmandu, Nepal"
+startDate: "2023-08"
+endDate: "2024-11"
+order: 10
+---
+
+- Delivered customer service and resolved customer concerns
+- Coordinated daily operational activities
