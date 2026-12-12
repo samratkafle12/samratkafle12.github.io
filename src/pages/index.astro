@@ -1,202 +1,1882 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import profilePhoto from '../assets/Samrat-Kafle.jpeg'; 
+import profilePhoto from '../assets/Samrat-Kafle.jpeg';
 
-const experiences = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
+const experiences = (await getCollection('experience'))
+  .sort((a, b) => b.data.order - a.data.order);
+
+const renderedExperiences = await Promise.all(
+  experiences.map(async (exp) => ({
+    ...exp,
+    Content: (await render(exp)).Content
+  }))
+);
+
 const foods = await getCollection('foods');
+
+const categories = [
+  'All',
+  ...new Set(
+    foods
+      .map((food) => food.data.category)
+      .filter(Boolean)
+  )
+];
 ---
 
----
+<Layout title="Samrat Kafle | Culinary Portfolio">
 
-<Layout title="Samrat Kafle | Cook & Hospitality Professional">
-  <header class="hero">
-    <div class="container hero-content">
-      <div class="hero-text">
-        <p class="eyebrow">Cook Student · Vamia</p>
-        <h1>Samrat Kafle</h1>
-        <p class="tagline">
-          Kitchen professional with hands-on experience in hotel operations, buffet & à la carte service, and hospitality.
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-content">
+        <p class="eyebrow">
+          CULINARY PORTFOLIO · VAASA, FINLAND
         </p>
-        <div class="hero-buttons">
-          <a href="#contact" class="btn primary">Get in Touch</a>
-          <a href="mailto:samratkafle12@gmail.com" class="btn secondary">Email Me</a>
+
+        <p class="hero-intro">THE CULINARY JOURNEY OF</p>
+
+        <h1>
+          SAMRAT<br />
+          <span>KAFLE.</span>
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <h2>
+          Passion for Cooking.<br />
+          Dedication to Excellence.
+        </h2>
+
+        <p class="hero-description">
+          Cook student at Vamia, Finland, developing culinary
+          skills through hands-on training and professional
+          kitchen experience.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#gallery" class="btn btn-gold">
+            EXPLORE MY WORK <span aria-hidden="true">↗</span>
+          </a>
+
+          <a href="#about" class="btn btn-outline">
+            DISCOVER MY STORY
+          </a>
         </div>
-        <p class="availability">📍 Vaasa, Finland · Available evenings & weekends</p>
+
+        <p class="hero-location">
+          <span class="location-dot"></span>
+          Based in Vaasa, Finland
+        </p>
       </div>
-      <div class="hero-image">
-  <img src={profilePhoto.src} alt="Samrat Kafle" />
-</div>
-</div>
+
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img
+            src={profilePhoto.src}
+            alt="Samrat Kafle's culinary portfolio portrait"
+            width={profilePhoto.width}
+            height={profilePhoto.height}
+            fetchpriority="high"
+          />
+
+          <div class="portrait-overlay"></div>
+
+          <div class="portrait-caption">
+            <span>01 / CULINARY JOURNEY</span>
+            <span>VAMIA · FINLAND</span>
+          </div>
+        </div>
+
+        <div class="portrait-decoration"></div>
+      </div>
+
+    </div>
+
+    <a href="#gallery" class="scroll-indicator">
+      <span>SCROLL TO EXPLORE</span>
+      <span aria-hidden="true">↓</span>
+    </a>
   </header>
 
-  <section id="about" class="section">
-    <div class="container">
-      <h2>About Me</h2>
-      <div class="about-grid">
-        <p>I am a dedicated cook student at <strong>Vamia</strong> in Vaasa, currently building practical skills in restaurant and catering services. I have real kitchen experience preparing à la carte and buffet meals, following strict food hygiene standards, and supporting busy service teams.</p>
-        <p>Before focusing on a culinary career, I completed a Bachelor’s degree in Software Engineering. This background helps me stay organized, learn quickly, and bring a problem-solving mindset into the kitchen.</p>
-        <p>I hold a <strong>Hygiene Passport</strong> and a valid Finnish driving license. I am reliable, hardworking, and eager to grow long-term in the restaurant and hospitality industry.</p>
-      </div>
+
+  <!-- INTRODUCTION STRIP -->
+  <section class="intro-strip">
+    <div class="container strip-content">
+      <span>CREATIVITY</span>
+      <span class="strip-star">✦</span>
+      <span>DISCIPLINE</span>
+      <span class="strip-star">✦</span>
+      <span>CRAFTSMANSHIP</span>
+      <span class="strip-star">✦</span>
+      <span>CONTINUOUS LEARNING</span>
     </div>
   </section>
 
-  <section id="experience" class="section alt">
-    <div class="container">
-      <h2>Experience</h2>
-      <div class="timeline">
-        {experiences.map(async (exp) => {
-  const { Content } = await render(exp);
-  return (
-    <article class="job">
-      <div class="job-header">
-        <h3>{exp.data.title}</h3>
-        <span class="period">{exp.data.startDate} {exp.data.endDate ? `– ${exp.data.endDate}` : ''}</span>
-      </div>
-      <p class="company">{exp.data.company} · {exp.data.location}</p>
-      <Content />
-    </article>
-  );
-})}
-      </div>
-    </div>
-  </section>
 
-  <section id="gallery" class="section">
+  <!-- CULINARY GALLERY -->
+  <section id="gallery" class="section gallery-section">
     <div class="container">
-      <h2>My Cooking</h2>
-      <p class="gallery-intro">Some of the dishes I have prepared during my studies and work experience.</p>
-      <div class="gallery-grid">
-        {foods.map((food) => (
-          <div class="gallery-item">
-            <img src={food.data.image} alt={food.data.title} loading="lazy" />
-            <div class="info">
-              <h3>{food.data.title}</h3>
-              {food.data.description && <p>{food.data.description}</p>}
-            </div>
-          </div>
+
+      <div class="section-heading">
+        <p class="section-label">01 / MY CREATIONS</p>
+
+        <h2>
+          A Passion for <em>Food.</em>
+        </h2>
+
+        <p class="section-description">
+          A collection of dishes, culinary techniques, and
+          practical work from my cooking journey.
+        </p>
+      </div>
+
+      <div class="gallery-filters" aria-label="Filter dishes">
+        {categories.map((category, index) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: index === 0 }]}
+            data-filter={category}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {category}
+          </button>
         ))}
       </div>
+
+      <div class="gallery-grid">
+
+        {foods.map((food, index) => (
+          <article
+            class="gallery-card"
+            data-category={food.data.category || 'Uncategorized'}
+          >
+            <button
+              class="gallery-image-button"
+              type="button"
+              data-gallery-open
+              data-image={food.data.image}
+              data-title={food.data.title}
+              data-description={food.data.description || ''}
+              aria-label={`View ${food.data.title}`}
+            >
+              <div class="gallery-image">
+                <img
+                  src={food.data.image}
+                  alt={food.data.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <div class="gallery-overlay">
+                  <span class="view-icon" aria-hidden="true">↗</span>
+                  <span>VIEW CREATION</span>
+                </div>
+              </div>
+            </button>
+
+            <div class="gallery-info">
+              <div>
+                <p class="gallery-number">
+                  {String(index + 1).padStart(2, '0')}
+                  / CULINARY WORK
+                </p>
+
+                <h3>{food.data.title}</h3>
+
+                {food.data.description && (
+                  <p class="dish-description">
+                    {food.data.description}
+                  </p>
+                )}
+              </div>
+
+              <span class="gallery-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+        ))}
+
+      </div>
+
+      {foods.length === 0 && (
+        <p class="empty-gallery">
+          New culinary creations will be added soon.
+        </p>
+      )}
+
     </div>
   </section>
 
-  <section id="skills" class="section alt">
-    <div class="container">
-      <h2>Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Kitchen Operations</h3>
-          <p>À la carte preparation · Buffet preparation & service · Food preparation · Food safety & hygiene · Kitchen cleaning & sanitation · Dishwashing · Waste sorting · Portion control</p>
-        </div>
-        <div class="skill-card">
-          <h3>Hospitality</h3>
-          <p>Teamwork · Time management · Customer service · Adaptability</p>
-        </div>
-        <div class="skill-card">
-          <h3>Languages</h3>
-          <p>English – Fluent<br>Chinese – Fluent<br>Nepali – Native<br>Finnish – Basic (actively improving)</p>
-        </div>
-        <div class="skill-card">
-          <h3>Other</h3>
-          <p>Hygiene Passport · Finnish Driving License · Microsoft Office</p>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+
+      <div class="about-heading">
+        <p class="section-label">02 / MY STORY</p>
+
+        <h2>
+          Behind<br />
+          <em>the Apron.</em>
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <p class="about-quote">
+          "Every dish is an opportunity to learn,
+          improve, and create something meaningful."
+        </p>
+      </div>
+
+      <div class="about-content">
+        <p class="about-lead">
+          My name is Samrat Kafle, and I am building my
+          future in the culinary industry.
+        </p>
+
+        <p>
+          I am currently studying Restaurant and Catering
+          Services at <strong>Vamia in Vaasa, Finland</strong>,
+          developing practical skills in food preparation,
+          kitchen operations, and professional cooking.
+        </p>
+
+        <p>
+          My experience at LH Ellivuori Oy introduced me to
+          professional kitchen operations, including à la
+          carte preparation, buffet service, food hygiene,
+          and supporting busy kitchen teams.
+        </p>
+
+        <p>
+          Before pursuing cooking, I completed a Bachelor's
+          degree in Software Engineering at Shandong
+          University of Science and Technology in China.
+        </p>
+
+        <p>
+          This background has shaped my approach to cooking:
+          combining creativity with organization, attention
+          to detail, and continuous improvement.
+        </p>
+
+        <a href="#experience" class="text-link">
+          EXPLORE MY EXPERIENCE
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- VAMIA JOURNEY -->
+  <section id="vamia" class="section vamia-section">
+    <div class="container vamia-grid">
+
+      <div class="vamia-number" aria-hidden="true">
+        2026
+      </div>
+
+      <div class="vamia-content">
+        <p class="section-label">03 / EDUCATION</p>
+
+        <h2>
+          The Journey<br />
+          <em>Continues.</em>
+        </h2>
+
+        <p class="vamia-subtitle">
+          VAMIA · VAASA, FINLAND
+        </p>
+
+        <p>
+          Currently pursuing a Vocational Qualification
+          in Restaurant and Catering Services (Cook).
+        </p>
+
+        <p>
+          Through practical training, I am developing
+          the skills, discipline, and professional
+          standards required in a modern kitchen.
+        </p>
+
+        <div class="vamia-tags">
+          <span>FOOD PREPARATION</span>
+          <span>KITCHEN OPERATIONS</span>
+          <span>FOOD HYGIENE</span>
+          <span>CULINARY DEVELOPMENT</span>
         </div>
       </div>
+
     </div>
   </section>
 
-  <section id="contact" class="section contact">
-    <div class="container">
-      <h2>Let’s Work Together</h2>
-      <p class="contact-intro">I am available for part-time kitchen, cook, or hospitality roles in Vaasa — evenings and weekends preferred.</p>
-      <div class="contact-cards">
-        <a href="mailto:samratkafle12@gmail.com" class="contact-card">
-          <strong>Email</strong>
-          <span>samratkafle12@gmail.com</span>
+
+ <!-- EXPERIENCE -->
+<section id="experience" class="section experience-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="section-label">
+        04 / PROFESSIONAL BACKGROUND
+      </p>
+
+      <h2>
+        Experience & <em>Growth.</em>
+      </h2>
+
+      <p class="section-description">
+        My professional journey through cooking,
+        hospitality, and customer service.
+      </p>
+    </div>
+
+    <div class="experience-list">
+
+      {renderedExperiences.map((exp, index) => {
+        const Content = exp.Content;
+
+        return (
+          <article class="experience-item">
+
+            <div class="experience-index">
+              {String(index + 1).padStart(2, '0')}
+            </div>
+
+            <div class="experience-main">
+
+              <div class="experience-top">
+                <h3>{exp.data.title}</h3>
+
+                <span class="experience-period">
+                  {exp.data.startDate}
+                  {exp.data.endDate
+                    ? ` – ${exp.data.endDate}`
+                    : ' – Present'}
+                </span>
+              </div>
+
+              <p class="experience-company">
+                {exp.data.company}
+                <span> · {exp.data.location}</span>
+              </p>
+
+              <div class="experience-description">
+                <Content />
+              </div>
+
+              {exp.data.images && exp.data.images.length > 0 && (
+  <div class="experience-gallery">
+
+    {exp.data.images.map((image, imageIndex) => (
+      <button
+        type="button"
+        class="experience-photo"
+        data-experience-image={image}
+        data-experience-title={exp.data.company}
+        aria-label={`View photo ${imageIndex + 1} from ${exp.data.company}`}
+      >
+        <img
+          src={image}
+          alt={`Workplace photograph ${imageIndex + 1} from ${exp.data.company}`}
+          loading="lazy"
+          decoding="async"
+        />
+
+        <span class="experience-photo-overlay">
+          VIEW PHOTO ↗
+        </span>
+      </button>
+    ))}
+
+  </div>
+)}
+
+            </div>
+          </article>
+        );
+      })}
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- SKILLS -->
+<section id="skills" class="section skills-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="section-label">05 / WHAT I BRING</p>
+
+      <h2>
+        Skills & <em>Expertise.</em>
+      </h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- KITCHEN OPERATIONS -->
+      <article class="skill-card">
+        <span class="skill-index">01</span>
+        <div class="skill-icon">✦</div>
+
+        <h3>Kitchen Operations</h3>
+
+        <ul class="skill-list">
+          <li>À la carte preparation</li>
+          <li>Buffet preparation & service</li>
+          <li>Food preparation</li>
+          <li>Portion control</li>
+          <li>Food safety & hygiene</li>
+          <li>Kitchen cleaning & sanitation</li>
+          <li>Dishwashing</li>
+          <li>Waste sorting & management</li>
+        </ul>
+      </article>
+
+      <!-- HOSPITALITY -->
+      <article class="skill-card">
+        <span class="skill-index">02</span>
+        <div class="skill-icon">✧</div>
+
+        <h3>Hospitality</h3>
+
+        <ul class="skill-list">
+          <li>Customer service</li>
+          <li>Teamwork</li>
+          <li>Time management</li>
+          <li>Adaptability</li>
+          <li>Housekeeping</li>
+          <li>Room cleaning</li>
+          <li>Laundry & linen handling</li>
+          <li>Workplace organization</li>
+        </ul>
+      </article>
+
+      <!-- LANGUAGES -->
+      <article class="skill-card">
+        <span class="skill-index">03</span>
+        <div class="skill-icon">◇</div>
+
+        <h3>Languages</h3>
+
+        <ul class="skill-list">
+          <li>Nepali - Native</li>
+          <li>English - Fluent</li>
+          <li>Chinese - Fluent</li>
+          <li>Finnish - Basic</li>
+        </ul>
+
+        <p class="skill-note">
+          Actively improving my Finnish language skills.
+        </p>
+      </article>
+
+      <!-- CERTIFICATIONS -->
+      <article class="skill-card">
+        <span class="skill-index">04</span>
+        <div class="skill-icon">✳</div>
+
+        <h3>Certifications & Other Skills</h3>
+
+        <ul class="skill-list">
+          <li>Finnish Hygiene Passport</li>
+          <li>Valid Finnish driving license</li>
+          <li>Microsoft Word</li>
+          <li>Microsoft Excel</li>
+          <li>Microsoft Office</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-inner">
+
+      <p class="section-label">06 / GET IN TOUCH</p>
+
+      <h2>
+        Let's Create<br />
+        <em>Something Great.</em>
+      </h2>
+
+      <p class="contact-description">
+        I am open to part-time opportunities in cooking,
+        kitchen operations, and hospitality in Vaasa,
+        Finland. Evening and weekend shifts preferred.
+      </p>
+
+      <a
+        href="mailto:samratkafle12@gmail.com"
+        class="btn btn-gold contact-button"
+      >
+        GET IN TOUCH
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <div class="contact-details">
+        <a href="mailto:samratkafle12@gmail.com">
+          samratkafle12@gmail.com
         </a>
-        <a href="tel:+358404407324" class="contact-card">
-          <strong>Phone</strong>
-          <span>+358 40 440 7324</span>
+
+        <span class="contact-divider">✦</span>
+
+        <a href="tel:+358404407324">
+          +358 40 440 7324
         </a>
-        <div class="contact-card">
-          <strong>Location</strong>
-          <span>Vaasa, Finland</span>
-        </div>
+
+        <span class="contact-divider">✦</span>
+
+        <span>Vaasa, Finland</span>
       </div>
+
     </div>
   </section>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Samrat Kafle</p>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div>
+        <strong>SAMRAT KAFLE</strong>
+        <p>Culinary Portfolio · Vaasa, Finland</p>
+      </div>
+
+      <p>
+        © {new Date().getFullYear()} Samrat Kafle.
+        All rights reserved.
+      </p>
+
+      <a href="#home" class="back-top">
+        BACK TO TOP ↑
+      </a>
+
     </div>
   </footer>
+
+
+  <!-- GALLERY LIGHTBOX -->
+  <dialog id="gallery-lightbox" class="lightbox">
+    <button
+      type="button"
+      class="lightbox-close"
+      aria-label="Close image"
+    >
+      ×
+    </button>
+
+    <div class="lightbox-content">
+      <img id="lightbox-image" alt="" />
+
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-description"></p>
+      </div>
+    </div>
+  </dialog>
+
 </Layout>
 
+
+<script>
+// Automatically hide missing experience photographs
+
+document.querySelectorAll<HTMLImageElement>(
+  '.experience-photo img'
+).forEach((img) => {
+
+  const hideBrokenImage = () => {
+    const photo = img.closest<HTMLElement>('.experience-photo');
+
+    photo?.remove();
+
+    // Remove gallery if no valid photographs remain
+    document.querySelectorAll<HTMLElement>(
+      '.experience-gallery'
+    ).forEach((gallery) => {
+
+      if (gallery.querySelectorAll('.experience-photo').length === 0) {
+        gallery.remove();
+      }
+
+    });
+  };
+
+  img.addEventListener('error', hideBrokenImage);
+
+  // Handle images that failed before listener registration
+  if (img.complete && img.naturalWidth === 0) {
+    hideBrokenImage();
+  }
+
+});
+  // Gallery category filtering
+  const filterButtons =
+    document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+
+  const galleryCards =
+    document.querySelectorAll<HTMLElement>('.gallery-card');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filter || 'All';
+
+      filterButtons.forEach((btn) => {
+        const active = btn === button;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      galleryCards.forEach((card) => {
+        const matches =
+          selected === 'All' ||
+          card.dataset.category === selected;
+
+        card.hidden = !matches;
+      });
+    });
+  });
+
+  // EXPERIENCE PHOTO LIGHTBOX
+
+document.querySelectorAll<HTMLButtonElement>(
+  '[data-experience-image]'
+).forEach((button) => {
+
+  button.addEventListener('click', () => {
+
+    if (
+      !lightbox ||
+      !lightboxImage ||
+      !lightboxTitle ||
+      !lightboxDescription
+    ) return;
+
+    lightboxImage.src =
+      button.dataset.experienceImage || '';
+
+    lightboxImage.alt =
+      button.dataset.experienceTitle || 'Workplace photograph';
+
+    lightboxTitle.textContent =
+      button.dataset.experienceTitle || '';
+
+    lightboxDescription.textContent =
+      'Professional experience photograph';
+
+    lightbox.showModal();
+  });
+
+});
+
+  // Fullscreen gallery viewer
+  const lightbox =
+    document.querySelector<HTMLDialogElement>('#gallery-lightbox');
+
+  const lightboxImage =
+    document.querySelector<HTMLImageElement>('#lightbox-image');
+
+  const lightboxTitle =
+    document.querySelector<HTMLElement>('#lightbox-title');
+
+  const lightboxDescription =
+    document.querySelector<HTMLElement>('#lightbox-description');
+
+  const closeButton =
+    document.querySelector<HTMLButtonElement>('.lightbox-close');
+
+  document.querySelectorAll<HTMLButtonElement>(
+    '[data-gallery-open]'
+  ).forEach((button) => {
+    button.addEventListener('click', () => {
+      if (
+        !lightbox ||
+        !lightboxImage ||
+        !lightboxTitle ||
+        !lightboxDescription
+      ) return;
+
+      lightboxImage.src = button.dataset.image || '';
+      lightboxImage.alt = button.dataset.title || '';
+      lightboxTitle.textContent = button.dataset.title || '';
+      lightboxDescription.textContent =
+        button.dataset.description || '';
+
+      lightbox.showModal();
+    });
+  });
+
+  closeButton?.addEventListener('click', () => {
+    lightbox?.close();
+  });
+
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+</script>
+
+
 <style>
-  :root {
-    --cream: #FDF8F1;
-    --cream-dark: #F5EDE0;
-    --terracotta: #C75B39;
-    --terracotta-dark: #A8482C;
-    --olive: #5C7A3D;
-    --brown: #6B4F3A;
-    --text: #3D2C1E;
-    --text-light: #6B5A4A;
-    --shadow: 0 8px 30px rgba(61, 44, 30, 0.08);
+  :global(html) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
-  h1, h2, h3 { font-family: Georgia, serif; }
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  .section { padding: 80px 0; }
-  .section.alt { background: var(--cream-dark); }
-  .section h2 { font-size: 2.1rem; margin-bottom: 40px; text-align: center; }
-
-  .hero { padding: 80px 0; background: linear-gradient(135deg, #FDF8F1, #F8F0E3); }
-  .hero-content { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center; }
-  .eyebrow { color: var(--terracotta); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 12px; }
-  .hero h1 { font-size: 3rem; margin-bottom: 16px; }
-  .tagline { font-size: 1.15rem; color: var(--text-light); margin-bottom: 28px; max-width: 480px; }
-  .hero-buttons { display: flex; gap: 14px; margin-bottom: 20px; }
-  .btn { display: inline-block; padding: 12px 26px; border-radius: 40px; text-decoration: none; font-weight: 600; }
-  .btn.primary { background: var(--terracotta); color: white; }
-  .btn.secondary { border: 2px solid var(--brown); color: var(--brown); }
-  .availability { color: var(--olive); font-weight: 500; }
-  .hero-image img { width: 100%; max-width: 360px; border-radius: 18px; border: 6px solid white; box-shadow: var(--shadow); }
-
-  .about-grid { max-width: 800px; margin: 0 auto; display: grid; gap: 20px; color: var(--text-light); font-size: 1.05rem; }
-  .timeline { max-width: 800px; margin: 0 auto; display: grid; gap: 30px; }
-  .job { background: white; padding: 26px 30px; border-radius: 14px; box-shadow: var(--shadow); border-left: 5px solid var(--terracotta); }
-  .job-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-  .period { color: var(--terracotta); font-weight: 600; }
-  .company { color: var(--olive); font-weight: 500; margin-bottom: 12px; }
-
-  .gallery-intro { text-align: center; color: var(--text-light); margin-bottom: 35px; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-  .gallery-item { background: white; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-  .gallery-item img { width: 100%; height: 200px; object-fit: cover; }
-  .info { padding: 14px; }
-  .info h3 { font-size: 1.05rem; margin-bottom: 4px; }
-
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-  .skill-card { background: white; padding: 24px; border-radius: 14px; box-shadow: var(--shadow); }
-  .skill-card h3 { color: var(--terracotta); margin-bottom: 10px; }
-
-  .contact { text-align: center; }
-  .contact-intro { max-width: 520px; margin: 0 auto 35px; color: var(--text-light); }
-  .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 750px; margin: 0 auto; }
-  .contact-card { background: white; padding: 24px; border-radius: 14px; box-shadow: var(--shadow); text-decoration: none; color: inherit; }
-  .contact-card strong { display: block; margin-bottom: 6px; }
-
-  footer { background: var(--brown); color: #F5EDE0; text-align: center; padding: 24px 0; }
-
-  @media (max-width: 800px) {
-    .hero-content { grid-template-columns: 1fr; text-align: center; }
-    .hero h1 { font-size: 2.4rem; }
-    .tagline { margin: 0 auto 28px; }
-    .hero-buttons { justify-content: center; }
-    .hero-image { order: -1; }
-    .hero-image img { max-width: 260px; margin: 0 auto; }
+  :global(body) {
+    margin: 0;
+    background: #101010;
+    color: #f5f1e8;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
   }
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(*:focus-visible) {
+    outline: 2px solid #c9a96e;
+    outline-offset: 4px;
+  }
+
+  :global(img) {
+    max-width: 100%;
+  }
+
+  :global(button),
+  :global(a) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :global(button) {
+    font: inherit;
+  }
+
+  :global(h1),
+  :global(h2),
+  :global(h3) {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .container {
+    width: min(100% - 48px, 1200px);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding: 120px 0;
+  }
+
+  .section-label,
+  .eyebrow {
+    color: #c9a96e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .section-heading {
+    max-width: 720px;
+    margin: 0 auto 65px;
+    text-align: center;
+  }
+
+  .section-heading h2,
+  .about-heading h2,
+  .vamia-content h2 {
+    margin: 18px 0 24px;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  em {
+    color: #c9a96e;
+    font-weight: 400;
+  }
+
+  .section-description {
+    color: #aaa49b;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .gold-line {
+    width: 65px;
+    height: 2px;
+    margin: 30px 0;
+    background: #c9a96e;
+  }
+
+  /* HERO */
+
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 90vh;
+    padding: 100px 0 110px;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse at 75% 40%,
+        rgba(201,169,110,.09),
+        transparent 45%
+      ),
+      #101010;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 65px;
+    align-items: center;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-intro {
+    margin-top: 45px;
+    color: #aaa49b;
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+
+  .hero h1 {
+    margin: 20px 0 25px;
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: 400;
+    letter-spacing: -4px;
+    line-height: .96;
+  }
+
+  .hero h1 span {
+    color: #c9a96e;
+  }
+
+  .hero h2 {
+    margin: 0 0 22px;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .hero-description {
+    max-width: 500px;
+    color: #aaa49b;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+  }
+
+  .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    min-height: 52px;
+    padding: 14px 24px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-decoration: none;
+    transition: all .3s ease;
+  }
+
+  .btn-gold {
+    background: #c9a96e;
+    color: #101010;
+  }
+
+  .btn-gold:hover {
+    background: #e5c58d;
+    transform: translateY(-3px);
+  }
+
+  .btn-outline {
+    border: 1px solid #777064;
+    color: #f5f1e8;
+  }
+
+  .btn-outline:hover {
+    border-color: #c9a96e;
+    color: #c9a96e;
+  }
+
+  .hero-location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 45px;
+    color: #aaa49b;
+    font-size: 13px;
+  }
+
+  .location-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c9a96e;
+  }
+
+  .hero-visual {
+    position: relative;
+    padding: 20px;
+  }
+
+  .portrait-frame {
+    position: relative;
+    z-index: 1;
+    height: 600px;
+    overflow: hidden;
+    background: #242424;
+  }
+
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: contrast(1.06);
+  }
+
+  .portrait-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to top,
+        rgba(0,0,0,.85),
+        transparent 40%
+      );
+    pointer-events: none;
+  }
+
+  .portrait-caption {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    left: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #f5f1e8;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .portrait-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 1px solid rgba(201,169,110,.5);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #aaa49b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transform: translateX(-50%);
+  }
+
+  .scroll-indicator span:last-child {
+    color: #c9a96e;
+    font-size: 22px;
+  }
+
+  /* INTRO STRIP */
+
+  .intro-strip {
+    padding: 25px 0;
+    border-top: 1px solid #302c26;
+    border-bottom: 1px solid #302c26;
+    background: #171717;
+  }
+
+  .strip-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .strip-star {
+    color: #c9a96e;
+    font-size: 18px;
+  }
+
+  /* GALLERY */
+
+  .gallery-section {
+    background: #101010;
+  }
+
+  .gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+  }
+
+  .filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #393630;
+    background: transparent;
+    color: #aaa49b;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    border-color: #c9a96e;
+    background: #c9a96e;
+    color: #101010;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .gallery-card {
+    min-width: 0;
+    background: #1b1b1b;
+    border: 1px solid #2b2926;
+    transition: transform .3s, border-color .3s;
+  }
+
+  .gallery-card[hidden] {
+    display: none;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: #786647;
+  }
+
+  .gallery-image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .gallery-image {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    background: #252525;
+  }
+
+  .gallery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+
+  .gallery-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(0,0,0,.55);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .gallery-card:hover .gallery-overlay,
+  .gallery-image-button:focus-visible .gallery-overlay {
+    opacity: 1;
+  }
+
+  .view-icon {
+    color: #c9a96e;
+    font-size: 36px;
+  }
+
+  .gallery-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+  }
+
+  .gallery-number {
+    color: #c9a96e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .gallery-info h3 {
+    margin: 10px 0;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .dish-description {
+    margin: 0;
+    color: #aaa49b;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .gallery-arrow {
+    color: #c9a96e;
+    font-size: 23px;
+  }
+
+  .empty-gallery {
+    text-align: center;
+    color: #aaa49b;
+  }
+
+  /* ABOUT */
+
+  .about-section {
+    background: #1a1a1a;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 100px;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(3rem, 5vw, 5rem);
+  }
+
+  .about-quote {
+    max-width: 350px;
+    color: #c9a96e;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .about-content {
+    color: #aaa49b;
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .about-content p {
+    margin: 0 0 22px;
+  }
+
+  .about-content strong {
+    color: #f5f1e8;
+  }
+
+  .about-lead {
+    color: #f5f1e8;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.6;
+  }
+
+  .text-link {
+    display: inline-flex;
+    gap: 20px;
+    margin-top: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #c9a96e;
+    color: #c9a96e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  /* VAMIA */
+
+  .vamia-section {
+    overflow: hidden;
+    background: #151515;
+  }
+
+  .vamia-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  .vamia-number {
+    color: rgba(201,169,110,.16);
+    font-family: Georgia, serif;
+    font-size: clamp(6rem, 15vw, 13rem);
+    line-height: 1;
+  }
+
+  .vamia-content {
+    max-width: 620px;
+  }
+
+  .vamia-content p:not(.section-label) {
+    color: #aaa49b;
+    line-height: 1.9;
+  }
+
+  .vamia-subtitle {
+    color: #c9a96e !important;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .vamia-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .vamia-tags span {
+    padding: 9px 12px;
+    border: 1px solid #4b4438;
+    color: #c9a96e;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* EXPERIENCE */
+
+  .experience-section {
+    background: #101010;
+  }
+
+  .experience-list {
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  .experience-item {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 25px;
+    padding: 35px 0;
+    border-bottom: 1px solid #36312b;
+  }
+
+  .experience-index {
+    color: #c9a96e;
+    font-family: Georgia, serif;
+    font-size: 28px;
+  }
+
+  .experience-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .experience-top h3 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .experience-period {
+    color: #c9a96e;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .experience-company {
+    color: #c9a96e;
+    font-size: 13px;
+  }
+
+  .experience-company span {
+    color: #aaa49b;
+  }
+
+  .experience-description {
+    color: #aaa49b;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .experience-description :global(ul) {
+    padding-left: 20px;
+  }
+
+  .experience-description :global(li) {
+    margin-bottom: 8px;
+  }
+
+  /* SKILLS */
+
+  .skills-section {
+    background: #1a1a1a;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .skill-card {
+    position: relative;
+    min-height: 300px;
+    padding: 35px 25px;
+    border: 1px solid #38342d;
+    background: #202020;
+    transition: border-color .3s, transform .3s;
+  }
+
+  .skill-card:hover {
+    border-color: #c9a96e;
+    transform: translateY(-4px);
+  }
+
+  .skill-index {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #777064;
+    font-size: 11px;
+  }
+
+  .skill-icon {
+    margin-bottom: 30px;
+    color: #c9a96e;
+    font-size: 32px;
+  }
+
+  .skill-card h3 {
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  .skill-card p {
+    color: #aaa49b;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  /* CONTACT */
+
+  .contact-section {
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(201,169,110,.08),
+        transparent 65%
+      ),
+      #101010;
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 900px;
+  }
+
+  .contact-inner h2 {
+    margin: 25px 0;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .contact-description {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    color: #aaa49b;
+    line-height: 1.9;
+  }
+
+  .contact-button {
+    min-width: 220px;
+  }
+
+  .contact-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 65px;
+    color: #aaa49b;
+    font-size: 13px;
+  }
+
+  .contact-details a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-details a:hover {
+    color: #c9a96e;
+  }
+
+  .contact-divider {
+    color: #c9a96e;
+  }
+
+  /* FOOTER */
+
+  .footer {
+    padding: 35px 0;
+    border-top: 1px solid #36312b;
+    background: #101010;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer strong {
+    color: #c9a96e;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .footer p {
+    color: #777064;
+    font-size: 12px;
+  }
+
+  .back-top {
+    color: #c9a96e;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  /* LIGHTBOX */
+
+  .lightbox {
+    width: min(95vw, 1100px);
+    max-height: 92vh;
+    padding: 20px;
+    border: 1px solid #c9a96e;
+    background: #171717;
+    color: #f5f1e8;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(0,0,0,.92);
+  }
+
+  .lightbox-close {
+    display: block;
+    margin: 0 0 15px auto;
+    border: none;
+    background: transparent;
+    color: #c9a96e;
+    font-size: 32px;
+    cursor: pointer;
+  }
+
+  .lightbox-content {
+    text-align: center;
+  }
+
+  .lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    margin: auto;
+    object-fit: contain;
+  }
+
+  .lightbox-info h3 {
+    margin: 20px 0 8px;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .lightbox-info p {
+    color: #aaa49b;
+    font-size: 14px;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1000px) {
+    .hero-grid {
+      gap: 30px;
+    }
+
+    .portrait-frame {
+      height: 500px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid {
+      gap: 50px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 768px) {
+    .container {
+      width: min(100% - 36px, 1200px);
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .hero {
+      min-height: auto;
+      padding: 60px 0 90px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.7rem, 15vw, 6rem);
+      letter-spacing: -2px;
+    }
+
+    .hero-description {
+      margin-inline: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .hero-location {
+      justify-content: center;
+    }
+
+    .hero .gold-line {
+      margin-inline: auto;
+    }
+
+    .hero-visual {
+      max-width: 480px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .portrait-frame {
+      height: 460px;
+    }
+
+    .scroll-indicator {
+      bottom: 20px;
+    }
+
+    .strip-content {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .strip-content span {
+      font-size: 9px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .gallery-image {
+      height: 220px;
+    }
+
+    .gallery-info {
+      padding: 15px;
+    }
+
+    .gallery-info h3 {
+      font-size: 18px;
+    }
+
+    .about-grid,
+    .vamia-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .vamia-number {
+      font-size: 6rem;
+    }
+
+    .experience-top {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-details {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-divider {
+      display: none;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 {
+      font-size: 3.7rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .portrait-frame {
+      height: 390px;
+    }
+
+    .gallery-grid,
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-image {
+      height: 290px;
+    }
+
+    .experience-item {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    .btn,
+    .gallery-card,
+    .gallery-image img,
+    .gallery-overlay,
+    .skill-card {
+      transition: none;
+    }
+  }
+
+  /* EXPERIENCE PHOTOGRAPHS */
+
+.experience-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.experience-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 200px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #38342d;
+  background: #242424;
+  cursor: pointer;
+}
+
+.experience-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.experience-photo:hover img {
+  transform: scale(1.06);
+}
+
+.experience-photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  color: #c9a96e;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.experience-photo:hover .experience-photo-overlay,
+.experience-photo:focus-visible .experience-photo-overlay {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .experience-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-photo {
+    height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-photo img,
+  .experience-photo-overlay {
+    transition: none;
+  }
+}
+
+/* PROFESSIONAL SKILLS LIST */
+
+.skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0 0;
+}
+
+.skill-list li {
+  position: relative;
+  padding: 10px 0 10px 24px;
+  color: #b8b2a8;
+  font-size: 13px;
+  line-height: 1.6;
+  border-bottom: 1px solid #33302b;
+  transition: color 0.3s ease;
+}
+
+.skill-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: #c9a96e;
+  font-weight: bold;
+}
+
+.skill-list li:last-child {
+  border-bottom: none;
+}
+
+.skill-list li:hover {
+  color: #f5f1e8;
+}
+
+.skill-note {
+  margin-top: 20px;
+  color: #c9a96e;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ALLOW CARDS TO GROW WITH CONTENT */
+
+.skill-card {
+  height: auto;
+  min-height: 350px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .skill-list li {
+    font-size: 14px;
+  }
+
+  .skill-card {
+    min-height: auto;
+  }
+}
 </style>
